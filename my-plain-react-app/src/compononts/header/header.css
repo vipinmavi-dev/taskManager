@@ -1,0 +1,33 @@
+.commonPageHeader{
+    display: flex;
+    justify-content: space-around;
+    background-color: #fff;
+    padding: 13px 0px;
+    box-shadow: 0px 0px 5px;
+}
+.headerLogo{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+}
+.font18px{
+    font-size: 18px;
+}
+.font10px{
+    font-size: 10px;
+}
+.navLink{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 12px;
+    border-radius: 10px;
+}
+.activeButton {
+    color: white;
+    background-color: oklch(54.6% .245 262.881);
+}
+nav{
+    display: flex;
+}

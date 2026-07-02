@@ -1,5 +1,7 @@
 import { createBrowserRouter, Navigate, Outlet, redirect, replace } from "react-router";
 import { RouterProvider } from "react-router/dom";
+import DashboardController from "./page/dashboard/dash.controller.tsx";
+
 import TaskController from "./page/task_list/task.controller.tsx";
 import TaskAddController from "./page/task_add/task.controller.tsx";
 import TaskEditController from "./page/task_edit/task_Edit.controller.tsx";
@@ -7,6 +9,8 @@ import LoginController from "./page/login/login.controller.tsx";
 import SignUp from "./page/signUp/signUp.controller.tsx";
 import HeaderDashboard from "./compononts/header/header.tsx";
 import { Get, Post } from "./service/request.tsx";
+import { API_PATHS } from "./assets/constants.js";
+
 
 async function beforeEveryRoute({request}) {
 
@@ -43,21 +47,21 @@ const router = createBrowserRouter([
     element: <Outlet />,
     loader: ()=>{},
     children:[
-      {index:true, element:<Navigate to="/dashboard" replace/>},
+      {index:true, element:<Navigate to={API_PATHS.DASHBOARD} replace/>},
       // All Site routes
       {
-        path: "/dashboard",
+        path: API_PATHS.DASHBOARD,
         element: <DashboardLayout/>,
         loader: ()=>{},
         children: [
-          { index: true, element: <h1>Dashboard</h1> },
-          { path: "list", element: <h1>List</h1> },
-          // { path: "list", element: <TaskController /> },
+          { index: true, element: <DashboardController/> },
+          // { path: API_PATHS.LIST , element: <h1>List</h1> },
+          { path: API_PATHS.LIST, element: <TaskController /> },
           { path: "add", element: <TaskAddController /> },
           { path: "edit", element: <TaskEditController /> },
           // Task manager Routes
           { 
-            path: "/dashboard/taskmanager",
+            path: API_PATHS.DASHBOARD+API_PATHS.TASK_MANAGER,
             element: <Outlet />,
             loader: ()=>{},
             children: [

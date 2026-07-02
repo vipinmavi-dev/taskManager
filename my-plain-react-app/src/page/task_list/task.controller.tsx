@@ -8,6 +8,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { taskList } from "./redux/saveApiData.ts";
 
 function TaskController() {
+  const [pageState, setPageState] = useState({showWarning:false});
   const [selectedList, setSelectedList] = useState("All");
   const navigate = useNavigate();
   const dispatch = useDispatch();
@@ -62,7 +63,8 @@ function TaskController() {
     }
   }
   return (
-    <TaskList selectedList={selectedList} setSelectedList={setSelectedList} tasks={tasks} deleteItem={deleteItem} updateState={updateState} navigate={navigate} logout={logout} />
+    <TaskList selectedList={selectedList} setSelectedList={setSelectedList} tasks={tasks} pageState={pageState}
+      deleteItem={deleteItem} updateState={updateState} navigate={navigate} logout={logout} />
   )
 }
 export default TaskController;

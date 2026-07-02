@@ -1,0 +1,14 @@
+.navLink{
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 12px;
+    border-radius: 10px;
+}
+.activeButton {
+    color: white;
+    background-color: oklch(54.6% .245 262.881);
+}
+.font10px{
+    font-size: 10px;
+}

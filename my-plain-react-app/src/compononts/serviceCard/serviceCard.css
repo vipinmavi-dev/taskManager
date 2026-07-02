@@ -1,0 +1,61 @@
+.ServiceCard:hover{
+    box-shadow: 0px 0px 10px rgba(94, 92, 92, 0.309);
+}
+.ServiceCard{
+    text-align: center;
+    width: 20vw;
+    height: 20vw;
+    padding: 30px 30px;
+    box-shadow: 0px 0px 10px rgba(94, 92, 92, 0.129);
+    border-radius: 10px;
+    background-color: var("--bg-color");
+}
+.icon-wrapper{
+    background-color: oklch(0.64 0.2 263.6);
+    display: inline-block;
+    width: 72px;
+    height: 72px;
+    align-content: center;
+    border-radius: 50%;
+}
+.icon-wrapper1{
+    background-color: oklch(0.68 0.2 147.73);
+    display: inline-block;
+    width: 72px;
+    height: 72px;
+    align-content: center;
+    border-radius: 50%;
+}
+.icon-wrapper2{
+    background-color: oklch(0.59 0.27 301.96);
+    display: inline-block;
+    width: 72px;
+    height: 72px;
+    align-content: center;
+    border-radius: 50%;
+}
+.ServiceCard svg {
+    background: none !important;
+}
+.ServiceCard h3{
+    font-weight: 500;
+    margin-bottom: 13px;
+}
+.ServiceCard p{
+    font-weight: 500;
+    font-size: 10px;
+    color: rgb(117, 116, 116);
+    margin-top: 0px;
+}
+.ServiceCard button span{
+    color: rgb(117, 116, 116);
+    font-size: 12px;
+}
+.logoStyle{
+    border-radius: 10px;
+    margin: 0px auto;
+    padding: 12px;
+    width: 50px;
+    height: 50px;
+    color: white
+}

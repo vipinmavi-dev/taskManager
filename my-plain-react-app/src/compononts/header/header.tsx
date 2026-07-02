@@ -26,6 +26,11 @@ function Header() {
                         <Calendar/>
                         <span className="font10px">Time Table</span>
                     </div>
+                    <div className={pathname=='/timetable'? "navLink activeButton":'navLink'}>
+                        <span>Guest, </span>
+                        <button onClick={()=> alert("Logout clicked")}>
+                        <span>⎋</span>Log In</button>
+                    </div>
                 </nav>
             </header>
     )

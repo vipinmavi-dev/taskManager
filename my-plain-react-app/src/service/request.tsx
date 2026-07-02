@@ -18,13 +18,12 @@ async function Get(path: string, id?: number ) {
         credentials: "include", // ✅ send cookies (for same-site or CORS)
       });
       if(response.status ==401){
-        missingToken(response);
+        // missingToken(response);
       }
       if (!response.ok) {
         let errorData = await response.json();
         throw { status: response.status, message: errorData.message };
       }
-  
       return response.json();
 }
 function Post(path: string, payload) {
