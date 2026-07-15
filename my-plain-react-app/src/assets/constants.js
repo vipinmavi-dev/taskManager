@@ -1,12 +1,29 @@
 import { CheckSquare, BookOpen, Calendar } from "lucide-react";
 
 export const API_PATHS = {
+    GUEST_LOGIN: "/auth/guest-login",
+    LOGIN: "/auth/login",
+    SSO_LOGIN: "/auth/google",
+
     DASHBOARD: "dashboard",
     TASKS: "/task",
     LIST: "list",
-    LOGIN: "/login",
+    ADD: "add",
     LOGOUT: "/logout",
     AUTH: "/auth/logout",
+    TASK_MANAGER: "taskmanager",
+    VOCABLARY: "vocablary",
+    TIME_TABLE: "timetable",
+};
+export const BROWSER_ROUTES = {
+    LOGIN: "/login",
+    SIGN_UP: "/sign-up",
+    DASHBOARD: "/dashboard",
+    DASHBOARD_LIST: "/dashboard/list",
+
+    LOGOUT: "/auth/logout",
+    TASKS: "/task",
+    ADD: "add",
     TASK_MANAGER: "taskmanager",
     VOCABLARY: "vocablary",
     TIME_TABLE: "timetable",

@@ -1,6 +1,6 @@
 import SelectStatus from "./selectStatus.tsx";
 
-function TaskCard({deleteItem, navigate, updateState, style, data: { name, description, created_at_formatted, updated_at_formatted, status, id } }) {
+function TaskCard({deleteItem, navigate, updateTask, style, data: { name, description, created_at_formatted, updated_at_formatted, status, id } }) {
     return (
         <div className={style.card}>
             <div className={style.card_left}>
@@ -11,7 +11,7 @@ function TaskCard({deleteItem, navigate, updateState, style, data: { name, descr
                 <br />
                 <br />
 
-                Status: <SelectStatus style={style} status={status} updateState={updateState} id={id} />
+                Status: <SelectStatus style={style} status={status} updateTask={updateTask} id={id} />
 
                 <ul className={style.taskDates}>
                     <li>Created: {created_at_formatted}</li>

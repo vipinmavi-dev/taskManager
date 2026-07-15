@@ -63,6 +63,7 @@ const redirectToGoogle = async (req: Request, res: Response)=>{
 }
 const google = async (req: Request, res: Response, next: NextFunction)=>{
     try {
+        console.log("Call reached");
         passport.authenticate("google", { session: false }, async (err, user) => {
             if (err || !user) {
                 console.log(err);
@@ -131,7 +132,11 @@ const guestLogin = async (req: Request, res: Response, next: NextFunction)=>{
             partitioned: true,
             maxAge:30*24*3600*1000
         });
-        res.status(200).json({ message: "Login successfully." });
+        res.status(200).json({ 
+            success: true,
+            message: "Login successfully.", 
+            data: null
+        });
     } catch (error) {
         next(error);
     }

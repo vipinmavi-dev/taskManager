@@ -7,7 +7,7 @@ function missingToken(res:any) {
   }
 }
 async function Get(path: string, id?: number ) {
-  let url;
+    let url;
     if(id){
       url = `${apiUrl}${path}/${id}`;
     }else{
@@ -16,23 +16,33 @@ async function Get(path: string, id?: number ) {
     const response = await fetch(url, {
         method: "GET",
         credentials: "include", // ✅ send cookies (for same-site or CORS)
-      });
-      if(response.status ==401){
-        // missingToken(response);
-      }
-      if (!response.ok) {
-        let errorData = await response.json();
-        throw { status: response.status, message: errorData.message };
-      }
-      return response.json();
+    });
+    const data = await response.json();
+    if(response.ok){
+      return { ...data, status: response.status, ok: response.ok };
+    }else{
+      // TODO: Use this error to show message
+      throw { ...data, status: response.status, ok: response.ok };
+    }
 }
-function Post(path: string, payload) {
-   return fetch(apiUrl+path, {
-    method: "POST",
-    credentials: "include",
-    headers: { 'Content-Type':'application/json' },
-    body: JSON.stringify(payload)
-  });
+async function Post(path: string, payload:any) {
+  try {
+    const response = await fetch(apiUrl+path, {
+      method: "POST",
+      credentials: "include",
+      headers: { 'Content-Type':'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await response.json();
+      if(response.ok){
+        return { ...data, status: response.status, ok: response.ok };
+      }else{
+        // TODO: Use this error to show message
+        throw { ...data, status: response.status, ok: response.ok };
+      }
+  } catch (error) {
+    throw error;
+}
 }
 function Edit(path: string, payload) {
    return fetch(apiUrl+path, {

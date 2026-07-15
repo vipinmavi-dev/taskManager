@@ -1,6 +1,6 @@
 import Style from "../../assets/style/login.module.css";
 
-function Login({GuestLoginAction, navigate, children, StateUpdate, user, userLogin}) {
+function Login({GuestLoginAction, navigate, children, StateUpdate, user, loginWithCredential}) {
     return (
         <div className={Style.container}>
             {children}
@@ -14,7 +14,7 @@ function Login({GuestLoginAction, navigate, children, StateUpdate, user, userLog
                     <input type="email" placeholder="name@example.com" name="email" id="email" onChange={(e)=>StateUpdate({"email": e.target.value})} value={user?.email} required />
                     <label for="password">Password</label>
                     <input type="password" name="password" placeholder="Enter your password" onChange={(e)=>StateUpdate({"password": e.target.value})} value={user?.password} id="password" required />
-                    <input className={Style.button} type="submit" onClick={(e)=>userLogin(e)} value="Sign In" />
+                    <input className={Style.button} type="submit" onClick={(e)=>loginWithCredential(e)} value="Sign In" />
                 </form>
                 <div className="guestLogin">
                     <div className={Style.line_with_text}>

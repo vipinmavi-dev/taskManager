@@ -3,21 +3,23 @@ import style from '../../assets/style/task_list.module.css';
 import GuestWarningPopUp from "../../compononts/model/GuestWarning.tsx";
 import TaskCard from "../../compononts/task_card.tsx";
 import type { NavigateFunction } from "react-router";
+import { API_PATHS, stateName } from "../../assets/constants.js";
 
 type TaskListType = {
     deleteItem: (number)=>void,
     tasks : any[], 
-    updateState : (value:any)=>void, 
+    updateTask : (value:any)=>void, 
     navigate : NavigateFunction, 
     logout : ()=>void, 
     setSelectedList: React.Dispatch<React.SetStateAction<string>>, 
     selectedList: string, 
-    pageState: any
+    pageState: any,
+    updateState : (obj:any)=>void,
 }
-function TaskList({ deleteItem, tasks, updateState, navigate, logout, setSelectedList, selectedList, pageState }: TaskListType) {
+function TaskList({ deleteItem, tasks, updateTask, navigate, logout, setSelectedList, selectedList, pageState, updateState }: TaskListType) {
     return (
         <div className={style.container}>
-            <GuestWarningPopUp />
+            {pageState.showWarning && <GuestWarningPopUp updateState={updateState}/>}
             <div className={style.sub_container}>
                 <div className={style.pageTitle}>
                     <div className={style.pageTitle_left}>
@@ -25,10 +27,11 @@ function TaskList({ deleteItem, tasks, updateState, navigate, logout, setSelecte
                         <p className={style.pageSubHeading}>Track and manage your work tasks efficiently</p>
                     </div>
                     <div className={style.pageTitle_right}>
-                        <button onClick={() => navigate("/add")}>
+                        <button onClick={() => navigate("../"+API_PATHS.ADD)}>
                             <span>+</span>Create task</button>
-                        <button onClick={() => logout()}>
-                            <span>⎋</span>Logout</button>
+                        {/* Remove this after word: today date is : 14 july */}
+                        {/* <button onClick={() => logout()}>
+                            <span>⎋</span>Logout</button> */}
                     </div>
                 </div>
                 <nav className={style.taskfilter}>
@@ -52,9 +55,9 @@ function TaskList({ deleteItem, tasks, updateState, navigate, logout, setSelecte
                     {
                         tasks && tasks[1]?.map((task) => {
                             if (selectedList === "All") {
-                                return <TaskCard deleteItem={deleteItem} navigate={navigate} data={task} style={style} updateState={updateState} />
+                                return <TaskCard deleteItem={deleteItem} navigate={navigate} data={task} style={style} updateTask={updateTask} />
                             } else if (task.status === selectedList) {
-                                return <TaskCard deleteItem={deleteItem} navigate={navigate} data={task} style={style} updateState={updateState} />
+                                return <TaskCard deleteItem={deleteItem} navigate={navigate} data={task} style={style} updateTask={updateTask} />
                             }
                         })
                     }

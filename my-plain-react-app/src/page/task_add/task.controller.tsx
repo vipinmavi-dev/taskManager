@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import {Post} from "../../service/request.tsx";
 import { toast } from 'react-toastify';
+import { BROWSER_ROUTES, API_PATHS } from "../../assets/constants.js";
 
 function TaskAddController() {
     const navigate = useNavigate();
@@ -17,9 +18,9 @@ function TaskAddController() {
     const postData = async (event)=>{
         try {
             event.preventDefault();
-            await Post("/task", formData);
+            await Post(API_PATHS.TASKS, formData);
             // TODO: catch the error here
-            navigate("/list");
+            navigate("../"+BROWSER_ROUTES.LIST);
             toast.success("Task added");
         } catch (error) {
             toast.error(error.message);

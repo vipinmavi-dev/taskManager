@@ -9,7 +9,7 @@ import LoginController from "./page/login/login.controller.tsx";
 import SignUp from "./page/signUp/signUp.controller.tsx";
 import HeaderDashboard from "./compononts/header/header.tsx";
 import { Get, Post } from "./service/request.tsx";
-import { API_PATHS } from "./assets/constants.js";
+import { API_PATHS, BROWSER_ROUTES } from "./assets/constants.js";
 
 
 async function beforeEveryRoute({request}) {
@@ -93,12 +93,12 @@ const router = createBrowserRouter([
       },
       // Authrization routes
       {
-        path: "/auth",
+        path: "/",
         element: <Outlet />,
         loader: ()=>{},
         children: [
-          { path: "login", element: <LoginController /> },
-          { path: "sign-up", element: <SignUp /> },
+          { path: BROWSER_ROUTES.LOGIN, element: <LoginController/> },
+          { path: BROWSER_ROUTES.SIGN_UP, element: <SignUp /> },
         ],
       },
       // 404 Fallback route

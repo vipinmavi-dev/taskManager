@@ -9,7 +9,8 @@ import {
     AlertTriangle
 } from 'lucide-react';
 
-function GuestWarningInfo() {
+function GuestWarningInfo({updateState}) {
+
     return (
         <>
             {/* Background Overlay */}
@@ -29,7 +30,7 @@ function GuestWarningInfo() {
                                 <h2 className="modal-title">You're in Guest Mode</h2>
                             </div>
                         </div>
-                        <button onClick={()=>{}} className="close-button">
+                        <button onClick={()=>{updateState({showWarning:false})}} className="close-button">
                             <X size={24} />
                         </button>
                     </div>
@@ -99,11 +100,11 @@ function GuestWarningInfo() {
 
                     {/* Footer Buttons */}
                     <div className="modal-footer">
-                        <button onClick={() => { }} className="btn btn-secondary">
-                            Go Back
+                        <button onClick={() => { updateState({showWarning:false}) }} className="btn btn-secondary">
+                            Continue as Guest
                         </button>
                         <button onClick={() => { }} className="btn btn-primary">
-                            Continue as Guest
+                            Login
                         </button>
                     </div>
                 </div>

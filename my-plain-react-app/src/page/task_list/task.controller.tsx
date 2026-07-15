@@ -13,13 +13,23 @@ function TaskController() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const tasks = useSelector((state) => state?.[stateName.taskList]?.data)
+  const showWarningModel = localStorage.getItem("guestModelShow");
+  
+  useEffect(() => {
+    localStorage.setItem("guestModelShow",pageState.showWarning);
+  },[pageState.showWarning])
+  
   useEffect(() => {
     try {
+      if(showWarningModel !== "false"){
+        updateState({showWarning:true});
+      }
       getList();
     } catch (error) {
       toast.error(error.message);
     }
   }, []);
+  
   const getList = () => {
     Get(API_PATHS.TASKS)
       .then((response) => {
@@ -29,7 +39,10 @@ function TaskController() {
         toast.error(error.message);
       });
   }
-  const updateState = async (obj) => {
+  const updateState = (obj) => {
+    setPageState({...pageState, ...obj});
+  }
+  const updateTask = async (obj) => {
     try {
       await Edit(API_PATHS.TASKS, obj);
       // TODO: need to catch and throw error
@@ -64,7 +77,7 @@ function TaskController() {
   }
   return (
     <TaskList selectedList={selectedList} setSelectedList={setSelectedList} tasks={tasks} pageState={pageState}
-      deleteItem={deleteItem} updateState={updateState} navigate={navigate} logout={logout} />
+      deleteItem={deleteItem} updateTask={updateTask} navigate={navigate} logout={logout} updateState={updateState}/>
   )
 }
 export default TaskController;

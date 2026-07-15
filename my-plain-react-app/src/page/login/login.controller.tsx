@@ -3,53 +3,74 @@ import { useEffect, useState} from 'react';
 import { useNavigate } from "react-router";
 import { Get, Post } from "../../service/request.tsx";
 import { toast } from 'react-toastify';
+import { BROWSER_ROUTES, API_PATHS } from "../../assets/constants.js";
 
 function LoginController() {
+    type User = {
+        username?: string,
+        id?: string,
+        email?: string,
+        password?: string
+    }
+
     const navigate = useNavigate();
-    const [user, setUser] = useState({});
+    const [user, setUser] = useState<User>({});
     useEffect(()=>{
         const match = document.cookie.match(/token=([^;]+)/);
         let token = match?.[1];
         if(token){
-            navigate("/list");
+            navigate(BROWSER_ROUTES.DASHBOARD);
         }
     },[user]);
     
+    const StateUpdate = (obj:Partial<User>)=>{
+        setUser({...user, ...obj});
+    }
     const GuestLogin = async ()=>{
         try {
-            const loginGuestResponse = await Get("/auth/guest-login");
-        if(loginGuestResponse.message === "Login successfully."){
-            localStorage.setItem("login","true");
-            navigate("/list");
+            const loginGuestResponse = await Get(API_PATHS.GUEST_LOGIN);
+        if(loginGuestResponse.status === 200){
+            localStorage.setItem("login", "true");
+            localStorage.setItem("guestLogin", "true");
+            localStorage.setItem("guestModelShow", "true");
+            navigate(BROWSER_ROUTES.DASHBOARD);
         }
-        setUser({"username":"Guest", "id":`guest_ ${Math.random().toString(36).substr(2, 9)}` });
+        setUser({ "username":"Guest", "id":`guest_ ${Math.random().toString(36).substr(2, 9)}` });
         } catch (error) {
+            // TODO: Need to handle error 
             throw error;
         }
     }
-    const StateUpdate = (obj)=>{
-        setUser({...user, ...obj});
-    }
-    const userLogin = async (event)=>{
-        event.preventDefault();
-        let res = await Post("/auth/login", {
-            "email" : user.email,
-            "password": user.password
+    const loginWithCredential = async (event)=>{
+        try {
+            event.preventDefault();
+            let res = await Post(API_PATHS.LOGIN, {
+                "email" : user.email,
+                "password": user.password
+                }
+            );
+            
+            if(!res.ok){
+                toast.error("Something went wrong, Please try again later");
+            }else {
+                localStorage.setItem("login","true");
+                localStorage.setItem("guestLogin","false");
+                localStorage.setItem("guestModelShow","false");
+                navigate(BROWSER_ROUTES.DASHBOARD);
             }
-        );
-        if(res.status === 401){
-            toast.error("res.message");
-        }else {
-            localStorage.setItem("login","true");
-            navigate("/list");
+        } catch (error) {
+            console.error(error);
+            toast.error("Something went wrong, Please try again later");
         }
     }
-    const googleLogin = async ()=>{
-        window.location.href = `${process.env.REACT_APP_API_URL}/auth/google`;
+    const googleSSOLogin = async ()=>{
+        const url = `${process.env.REACT_APP_API_URL+API_PATHS.SSO_LOGIN}`
+        console.log(url);
+        window.location.href = url;
     }
     return(
-        <Login GuestLoginAction={GuestLogin} navigate={navigate} StateUpdate={StateUpdate} user={user} userLogin={userLogin}>
-            <button onClick={()=>googleLogin()}>Login With Google</button>
+        <Login GuestLoginAction={GuestLogin} navigate={navigate} StateUpdate={StateUpdate} user={user} loginWithCredential={loginWithCredential}>
+            <button onClick={()=>googleSSOLogin()}>Login With Google</button>
         </Login>
     )
 }
