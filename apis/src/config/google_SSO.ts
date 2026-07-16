@@ -6,7 +6,7 @@ passport.use(
     {
       clientID: process.env.GOOGLE_CLIENT_ID!,
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
-      callbackURL: `${process.env.SERVER_URL}/auth/google/g-login`,
+      callbackURL: `${process.env.REDIRECT_URL}`,
     },
     async (accessToken, refreshToken, profile, done) => {
       const user = {

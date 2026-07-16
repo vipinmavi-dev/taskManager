@@ -63,7 +63,6 @@ const redirectToGoogle = async (req: Request, res: Response)=>{
 }
 const google = async (req: Request, res: Response, next: NextFunction)=>{
     try {
-        console.log("Call reached");
         passport.authenticate("google", { session: false }, async (err, user) => {
             if (err || !user) {
                 console.log(err);
@@ -91,7 +90,7 @@ const google = async (req: Request, res: Response, next: NextFunction)=>{
             //     partitioned: true,
             //     maxAge:30*24*3600*1000
             // });
-            res.redirect(`${process.env.CLIENT_URL}/list?code=${tempCode}`);
+            res.redirect(`${process.env.CLIENT_URL}/dashboard?code=${tempCode}`);
         })(req, res, next);
     } catch (error) {
         next(error);
