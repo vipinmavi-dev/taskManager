@@ -12,11 +12,11 @@ function TaskController() {
   const [selectedList, setSelectedList] = useState("All");
   const navigate = useNavigate();
   const dispatch = useDispatch();
-  const tasks = useSelector((state) => state?.[stateName.taskList]?.data)
+  const tasks = useSelector((state) => state?.[stateName.TASK_LIST]?.data);
   const showWarningModel = localStorage.getItem("guestModelShow");
   
   useEffect(() => {
-    localStorage.setItem("guestModelShow",pageState.showWarning);
+    localStorage.setItem("guestModelShow", pageState.showWarning);
   },[pageState.showWarning])
   
   useEffect(() => {
@@ -29,7 +29,6 @@ function TaskController() {
       toast.error(error.message);
     }
   }, []);
-  
   const getList = () => {
     Get(API_PATHS.TASKS)
       .then((response) => {

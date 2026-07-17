@@ -14,22 +14,22 @@ import { API_PATHS, BROWSER_ROUTES } from "./assets/constants.js";
 
 async function beforeEveryRoute({request}) {
 
-  // const isLogin = localStorage.getItem("login") === "true";
-  // const url = new URL(request.url);
-  // const currentPath = url.pathname;
+  const isLogin = localStorage.getItem("login") === "true";
+  const url = new URL(request.url);
+  const currentPath = url.pathname;
   
-  // if (currentPath !== "/login" && isLogin !== true) {
-  //   const code = new URLSearchParams(window.location.search).get("code");
-  //   await Post("/auth/exchange", {"code": code});
-  //   const mySelf = await Get("/me");
-  //   if(mySelf.status == 200){
-  //     localStorage.setItem("login", "true");
-  //     localStorage.setItem("name", mySelf.data.name);
-  //   }
-  //   else throw redirect("/login");
-  // }else if(currentPath == "/login" && isLogin == true){
-  //   throw redirect("/list");
-  // }
+  if (currentPath !== "/login" && isLogin !== true) {
+    const code = new URLSearchParams(window.location.search).get("code");
+    await Post("/auth/exchange", {"code": code});
+    const mySelf = await Get("/me");
+    if(mySelf.status == 200){
+      localStorage.setItem("login", "true");
+      localStorage.setItem("name", mySelf.data.name);
+    }
+    else throw redirect("/login");
+  }else if(currentPath == "/login" && isLogin == true){
+    throw redirect("/list");
+  }
 }
 function DashboardLayout() {
   return (

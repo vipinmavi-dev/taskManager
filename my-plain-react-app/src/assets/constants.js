@@ -4,13 +4,13 @@ export const API_PATHS = {
     GUEST_LOGIN: "/auth/guest-login",
     LOGIN: "/auth/login",
     SSO_LOGIN: "/auth/google",
-
+    AUTH: "/auth/logout",
+    AUTH_ME: "/me",
+    
     DASHBOARD: "dashboard",
     TASKS: "/task",
     LIST: "list",
     ADD: "add",
-    LOGOUT: "/logout",
-    AUTH: "/auth/logout",
     TASK_MANAGER: "taskmanager",
     VOCABLARY: "vocablary",
     TIME_TABLE: "timetable",
@@ -20,8 +20,6 @@ export const BROWSER_ROUTES = {
     SIGN_UP: "/sign-up",
     DASHBOARD: "/dashboard",
     DASHBOARD_LIST: "/dashboard/list",
-
-    LOGOUT: "/auth/logout",
     TASKS: "/task",
     ADD: "add",
     TASK_MANAGER: "taskmanager",
@@ -29,7 +27,8 @@ export const BROWSER_ROUTES = {
     TIME_TABLE: "timetable",
 };
 export const stateName = {
-    taskList : "taskList",
+    TASK_LIST : "taskList",
+    MY_SELF : "mySelf",
 }
 export const ServiceCardsDataFrom = [
     {

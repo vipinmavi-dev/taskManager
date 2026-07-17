@@ -65,7 +65,6 @@ function LoginController() {
     }
     const googleSSOLogin = async ()=>{
         const url = `${process.env.REACT_APP_API_URL+API_PATHS.SSO_LOGIN}`
-        console.log(url);
         window.location.href = url;
     }
     return(

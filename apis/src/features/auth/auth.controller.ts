@@ -65,7 +65,7 @@ const google = async (req: Request, res: Response, next: NextFunction)=>{
     try {
         passport.authenticate("google", { session: false }, async (err, user) => {
             if (err || !user) {
-                console.log(err);
+                console.error(err);
                 return res.redirect(`${process.env.CLIENT_URL}/login`); 
             }
             let User = await Users.findOne({
@@ -76,21 +76,24 @@ const google = async (req: Request, res: Response, next: NextFunction)=>{
                 "email": user.email, 
                 "name": user.name}
             );
-            const tempCode = JWT.sign(
-                { id: User.dataValues.id },
-                process.env.JWT_SECRET_KEY!,
-                { expiresIn: "120s" }
-            );
-            // let token = JWT.sign({"id" : User.dataValues.id,'isGuest': false }, process.env.JWT_SECRET_KEY as string, { expiresIn: '30d' });
-            // res.cookie('token',token, {
-            //     httpOnly: true,
-            //     secure: true,
-            //     sameSite: 'none',
-            //     path: '/',  
-            //     partitioned: true,
-            //     maxAge:30*24*3600*1000
-            // });
-            res.redirect(`${process.env.CLIENT_URL}/dashboard?code=${tempCode}`);
+            // const tempCode = JWT.sign(
+            //     { id: User.dataValues.id },
+            //     process.env.JWT_SECRET_KEY!,
+            //     { expiresIn: "120s" }
+            // );
+            
+            let token = JWT.sign({"id" : User.getDataValue('id'),"name":user.name, "email":user.email, 'isGuest': false },
+            process.env.JWT_SECRET_KEY as string, { expiresIn: '30d' });
+            res.cookie('token',token, {
+                httpOnly: true,
+                secure: true,
+                sameSite: 'none',
+                path: '/',  
+                partitioned: true,
+                maxAge:30*24*3600*1000
+            });
+            // res.redirect(`${process.env.CLIENT_URL}/dashboard?code=${tempCode}`);
+            res.redirect(`${process.env.CLIENT_URL}/dashboard`);
         })(req, res, next);
     } catch (error) {
         next(error);
@@ -111,10 +114,8 @@ const logout = async (req: Request, res: Response, next: NextFunction)=>{
             sameSite: 'none',
             path: '/',  
             partitioned: true,
-            maxAge:30*24*3600*1000
         });
-        // TODO: clear all data from database al well
-        res.send("Cookie deleted");
+        res.status(200).json({"message": "Successfully Logout"});
     } catch (error) {
         next(error);
     }

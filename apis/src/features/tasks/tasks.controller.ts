@@ -62,10 +62,9 @@ const mySelf = async (req: Request,res : Response, next: NextFunction)=>{
         const cookie_payload : any = await jwt.decode(req.cookies.token);
         const user_id = cookie_payload.id;
         const isGuest = cookie_payload.isGuest;
-        var user;
-        console.log("Vipin");
+        
         if(!isGuest){
-            user = await Users.findOne({
+            let user = await Users.findOne({
                 where:{"id": user_id}
             });
             if(user) res.json({status:"200", data: user});

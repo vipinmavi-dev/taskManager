@@ -57,11 +57,14 @@ async function Delete(path: string) {
     method: "DELETE",
     credentials: "include",
   });
-  if (!response.ok) {
-    let errorData = await response.json();
-    throw { status: response.status, message: errorData.message };
+  const data = await response.json();
+  if(response.ok){
+    return { ...data, status: response.status, ok: response.ok };
+  }else{
+    // TODO: Use this error to show message
+    throw { ...data, status: response.status, ok: response.ok };
   }
-  return await response.text();
+  // return await response.text();
 }
 export {
     Get,

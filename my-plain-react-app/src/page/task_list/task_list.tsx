@@ -14,7 +14,7 @@ type TaskListType = {
     setSelectedList: React.Dispatch<React.SetStateAction<string>>, 
     selectedList: string, 
     pageState: any,
-    updateState : (obj:any)=>void,
+    updateState : (obj:any)=>void
 }
 function TaskList({ deleteItem, tasks, updateTask, navigate, logout, setSelectedList, selectedList, pageState, updateState }: TaskListType) {
     return (
