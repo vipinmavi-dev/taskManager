@@ -4,6 +4,7 @@ import { useNavigate } from "react-router";
 import { Get, Post } from "../../service/request.tsx";
 import { toast } from 'react-toastify';
 import { BROWSER_ROUTES, API_PATHS } from "../../assets/constants.js";
+import {guestLogin} from "../../service/authServices.tsx";
 
 function LoginController() {
     type User = {
@@ -23,24 +24,24 @@ function LoginController() {
         }
     },[user]);
     
-    const StateUpdate = (obj:Partial<User>)=>{
+    const stateUpdate = (obj:Partial<User>)=>{
         setUser({...user, ...obj});
     }
-    const GuestLogin = async ()=>{
-        try {
-            const loginGuestResponse = await Get(API_PATHS.GUEST_LOGIN);
-        if(loginGuestResponse.status === 200){
-            localStorage.setItem("login", "true");
-            localStorage.setItem("guestLogin", "true");
-            localStorage.setItem("guestModelShow", "true");
-            navigate(BROWSER_ROUTES.DASHBOARD);
-        }
-        setUser({ "username":"Guest", "id":`guest_ ${Math.random().toString(36).substr(2, 9)}` });
-        } catch (error) {
-            // TODO: Need to handle error 
-            throw error;
-        }
-    }
+    // const GuestLogin = async ()=>{
+    //     try {
+    //         const loginGuestResponse = await Get(API_PATHS.GUEST_LOGIN);
+    //     if(loginGuestResponse.status === 200){
+    //         localStorage.setItem("login", "true");
+    //         localStorage.setItem("guestLogin", "true");
+    //         localStorage.setItem("guestModelShow", "true");
+    //         navigate(BROWSER_ROUTES.DASHBOARD);
+    //     }
+    //     setUser({ "username":"Guest", "id":`guest_ ${Math.random().toString(36).substr(2, 9)}` });
+    //     } catch (error) {
+    //         // TODO: Need to handle error 
+    //         throw error;
+    //     }
+    // }
     const loginWithCredential = async (event)=>{
         try {
             event.preventDefault();
@@ -68,7 +69,7 @@ function LoginController() {
         window.location.href = url;
     }
     return(
-        <Login GuestLoginAction={GuestLogin} navigate={navigate} StateUpdate={StateUpdate} user={user} loginWithCredential={loginWithCredential}>
+        <Login GuestLoginAction={guestLogin} navigate={navigate} stateUpdate={stateUpdate} user={user} loginWithCredential={loginWithCredential}>
             <button onClick={()=>googleSSOLogin()}>Login With Google</button>
         </Login>
     )

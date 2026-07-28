@@ -7,14 +7,20 @@ import { API_PATHS, BROWSER_ROUTES } from "../../assets/constants";
 import { toast } from 'react-toastify';
 import { useSelector } from "react-redux";
 import { stateName } from "../../assets/constants.js";
+import { guestLogin } from "../../service/authServices.tsx";
+// import { useSearchParams } from "react-router-dom";
 
 function Header() {
     const mySelf = useSelector((state) => state?.[stateName.MY_SELF]?.data);
     const navigate = useNavigate();
+    // const [searchParams] = useSearchParams();
     const pathname = useLocation().pathname;
     const name = mySelf?.name?.split(" ")[0] || "Guest";
-    const loginStatus = mySelf?.login;
-    
+    const loginStatus = window.localStorage.getItem("login") === "true" ? true : false;
+    const guestLoginStatus = window.localStorage.getItem("guestLogin") === "true" ? true : false;
+    const params = new URLSearchParams(window.location.search);
+    const SSO = params.get("SSO");
+
     const logout = async () => {
         try {
             if(loginStatus){
@@ -30,6 +36,11 @@ function Header() {
             toast.error(error.message);
         }
     };
+    useEffect(() => {
+        if(window.location.pathname !== BROWSER_ROUTES.LOGIN && !loginStatus && !SSO){
+            guestLogin(()=>{},()=>{});
+        }
+    },[])
     
     return(
         <header className="commonPageHeader">
@@ -53,7 +64,7 @@ function Header() {
                     <div className={pathname=='/timetable'? "navLink activeButton":'navLink'}>
                         <span>{name.charAt(0).toUpperCase() + name.slice(1)},</span>
                         <button onClick={()=> logout()}>
-                        <span>⎋</span>{loginStatus ? "Logout":"Log In"}</button>
+                        <span>⎋</span>{loginStatus && !guestLoginStatus ? "Logout":"Log In"}</button>
                     </div>
                 </nav>
             </header>

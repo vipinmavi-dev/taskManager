@@ -44,13 +44,19 @@ async function Post(path: string, payload:any) {
     throw error;
 }
 }
-function Edit(path: string, payload) {
-   return fetch(apiUrl+path, {
+async function Edit(path: string, payload) {
+   let response= await fetch(apiUrl+path, {
     method: "PUT",
     credentials: "include",
     headers: { 'Content-Type':'application/json' },
     body: JSON.stringify(payload)
   });
+  const data = await response.json();
+  if(response.ok){
+    return { ...data, status: response.status, ok: response.ok };
+  }else{
+    throw { ...data, status: response.status, ok: response.ok };
+  }
 }
 async function Delete(path: string) {
   let response = await fetch(apiUrl+path, {

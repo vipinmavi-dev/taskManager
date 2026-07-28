@@ -20,7 +20,7 @@ function TaskAddController() {
             event.preventDefault();
             await Post(API_PATHS.TASKS, formData);
             // TODO: catch the error here
-            navigate("../"+BROWSER_ROUTES.LIST);
+            navigate("../"+BROWSER_ROUTES.TASK_MANAGER_LIST);
             toast.success("Task added");
         } catch (error) {
             toast.error(error.message);

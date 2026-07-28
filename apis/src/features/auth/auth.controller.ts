@@ -93,7 +93,7 @@ const google = async (req: Request, res: Response, next: NextFunction)=>{
                 maxAge:30*24*3600*1000
             });
             // res.redirect(`${process.env.CLIENT_URL}/dashboard?code=${tempCode}`);
-            res.redirect(`${process.env.CLIENT_URL}/dashboard`);
+            res.redirect(`${process.env.CLIENT_URL}/dashboard?SSO=true`);
         })(req, res, next);
     } catch (error) {
         next(error);

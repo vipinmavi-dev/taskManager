@@ -1,7 +1,9 @@
+import React from "react";
 import TaskEdit from "./task_Edit.tsx";
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from "react-router";
 import {Get, Edit} from "../../service/request.tsx";
+import { BROWSER_ROUTES, API_PATHS } from "../../assets/constants.js";
 
 function TaskAddController() {
     const [formData, setFormData] = useState({});
@@ -21,14 +23,18 @@ function TaskAddController() {
     }
     const UpdateData = async (event)=>{
         event.preventDefault();
-        let payload = {
-            "name": formData?.name,
-            "description": formData?.description,
-            "id" : location.state.id,
-            "status": formData?.status
+        try {
+            let payload = {
+                "name": formData?.name,
+                "description": formData?.description,
+                "id" : location.state.id,
+                "status": formData?.status
+            }
+            await Edit(API_PATHS.TASKS, payload);
+            navigate(BROWSER_ROUTES.TASK_MANAGER_LIST);
+        } catch (error) {
+            console.error("Error in Edit request:", error.data);
         }
-        await Edit("/task", payload);
-        navigate("/list");
         
     }
     return(

@@ -56,9 +56,9 @@ const router = createBrowserRouter([
         children: [
           { index: true, element: <DashboardController/> },
           // { path: API_PATHS.LIST , element: <h1>List</h1> },
-          { path: API_PATHS.LIST, element: <TaskController /> },
-          { path: "add", element: <TaskAddController /> },
-          { path: "edit", element: <TaskEditController /> },
+          { path: BROWSER_ROUTES.TASK_MANAGER_LIST, element: <TaskController /> },
+          { path: BROWSER_ROUTES.TASK_ADD, element: <TaskAddController /> },
+          { path: BROWSER_ROUTES.TASK_EDIT, element: <TaskEditController /> },
           // Task manager Routes
           { 
             path: API_PATHS.DASHBOARD+API_PATHS.TASK_MANAGER,

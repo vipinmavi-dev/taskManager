@@ -3,7 +3,7 @@ import style from '../../assets/style/task_list.module.css';
 import GuestWarningPopUp from "../../compononts/model/GuestWarning.tsx";
 import TaskCard from "../../compononts/task_card.tsx";
 import type { NavigateFunction } from "react-router";
-import { API_PATHS, stateName } from "../../assets/constants.js";
+import { BROWSER_ROUTES } from "../../assets/constants.js";
 
 type TaskListType = {
     deleteItem: (number)=>void,
@@ -27,7 +27,7 @@ function TaskList({ deleteItem, tasks, updateTask, navigate, logout, setSelected
                         <p className={style.pageSubHeading}>Track and manage your work tasks efficiently</p>
                     </div>
                     <div className={style.pageTitle_right}>
-                        <button onClick={() => navigate("../"+API_PATHS.ADD)}>
+                        <button onClick={() => navigate(BROWSER_ROUTES.TASK_ADD)}>
                             <span>+</span>Create task</button>
                         {/* Remove this after word: today date is : 14 july */}
                         {/* <button onClick={() => logout()}>

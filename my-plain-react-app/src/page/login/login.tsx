@@ -1,6 +1,15 @@
 import Style from "../../assets/style/login.module.css";
+import { useNavigate } from "react-router";
 
-function Login({GuestLoginAction, navigate, children, StateUpdate, user, loginWithCredential}) {
+function Login({GuestLoginAction, children, stateUpdate, user, loginWithCredential}) {
+    const navigate = useNavigate();
+    const handleGuestLogin = async () => {
+        try {
+            await GuestLoginAction(stateUpdate, navigate);
+        } catch (error) {
+            console.error("Guest login failed:", error);
+        }
+    }
     return (
         <div className={Style.container}>
             {children}
@@ -11,16 +20,16 @@ function Login({GuestLoginAction, navigate, children, StateUpdate, user, loginWi
                 </header>
                 <form className="loginForm">
                     <label for="email">Email</label>
-                    <input type="email" placeholder="name@example.com" name="email" id="email" onChange={(e)=>StateUpdate({"email": e.target.value})} value={user?.email} required />
+                    <input type="email" placeholder="name@example.com" name="email" id="email" onChange={(e)=>stateUpdate({"email": e.target.value})} value={user?.email} required />
                     <label for="password">Password</label>
-                    <input type="password" name="password" placeholder="Enter your password" onChange={(e)=>StateUpdate({"password": e.target.value})} value={user?.password} id="password" required />
+                    <input type="password" name="password" placeholder="Enter your password" onChange={(e)=>stateUpdate({"password": e.target.value})} value={user?.password} id="password" required />
                     <input className={Style.button} type="submit" onClick={(e)=>loginWithCredential(e)} value="Sign In" />
                 </form>
                 <div className="guestLogin">
                     <div className={Style.line_with_text}>
                         <span>Or</span>
                     </div>
-                    <button onClick={()=>GuestLoginAction()} className={Style.Guest_button}>Continue as Guest</button>
+                    <button onClick={handleGuestLogin} className={Style.Guest_button}>Continue as Guest</button>
                     <p>Don't have an account?<span onClick={()=>navigate("/sign-up")}> Sign Up</span>.</p>
                 </div>
             </div>

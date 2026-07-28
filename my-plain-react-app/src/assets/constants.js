@@ -6,9 +6,10 @@ export const API_PATHS = {
     SSO_LOGIN: "/auth/google",
     AUTH: "/auth/logout",
     AUTH_ME: "/me",
+    TASKS: "/task",
     
     DASHBOARD: "dashboard",
-    TASKS: "/task",
+    
     LIST: "list",
     ADD: "add",
     TASK_MANAGER: "taskmanager",
@@ -19,7 +20,11 @@ export const BROWSER_ROUTES = {
     LOGIN: "/login",
     SIGN_UP: "/sign-up",
     DASHBOARD: "/dashboard",
-    DASHBOARD_LIST: "/dashboard/list",
+    TASK_MANAGER_LIST: "/dashboard/taskmanager",
+    TASK_ADD: "/dashboard/add",
+    TASK_EDIT: "/dashboard/edit",
+
+    ADD: "add",
     TASKS: "/task",
     ADD: "add",
     TASK_MANAGER: "taskmanager",
@@ -38,7 +43,7 @@ export const ServiceCardsDataFrom = [
         bgColorContHover: "rgb(220 231 254)",
         bgColorLogo: "rgb(36 118 255)",
         logo: <CheckSquare/>,
-        redirectPath: API_PATHS.LIST,
+        redirectPath: BROWSER_ROUTES.TASK_MANAGER_LIST,
     },
     {
         title: "Word Meaning",

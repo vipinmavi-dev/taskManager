@@ -1,4 +1,6 @@
+import React from "react";
 import SelectStatus from "./selectStatus.tsx";
+import { BROWSER_ROUTES } from "../assets/constants.js";
 
 function TaskCard({deleteItem, navigate, updateTask, style, data: { name, description, created_at_formatted, updated_at_formatted, status, id } }) {
     return (
@@ -20,7 +22,7 @@ function TaskCard({deleteItem, navigate, updateTask, style, data: { name, descri
             </div>
             <div className={style.card_right}>
                 <div className={style.kebab_icon} onclick="toggleMenu()">
-                    <span onClick={()=> navigate("/edit", { state: { id } })}>✏️</span>
+                    <span onClick={()=> navigate(BROWSER_ROUTES.TASK_EDIT, { state: { id } })}>✏️</span>
                     <span onClick={()=> deleteItem(id)}> 🗑️</span></div>
             </div>
         </div>
