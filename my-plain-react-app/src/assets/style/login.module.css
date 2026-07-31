@@ -42,7 +42,7 @@
     margin-bottom: 15px;
 }
 .button {
-    background-color: #030213;
+    background-color: #030213 !important;
     color: white;
     font-size: 15px;
     font-weight: 700;

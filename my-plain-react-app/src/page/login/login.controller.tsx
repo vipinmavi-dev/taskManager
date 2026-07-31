@@ -27,21 +27,6 @@ function LoginController() {
     const stateUpdate = (obj:Partial<User>)=>{
         setUser({...user, ...obj});
     }
-    // const GuestLogin = async ()=>{
-    //     try {
-    //         const loginGuestResponse = await Get(API_PATHS.GUEST_LOGIN);
-    //     if(loginGuestResponse.status === 200){
-    //         localStorage.setItem("login", "true");
-    //         localStorage.setItem("guestLogin", "true");
-    //         localStorage.setItem("guestModelShow", "true");
-    //         navigate(BROWSER_ROUTES.DASHBOARD);
-    //     }
-    //     setUser({ "username":"Guest", "id":`guest_ ${Math.random().toString(36).substr(2, 9)}` });
-    //     } catch (error) {
-    //         // TODO: Need to handle error 
-    //         throw error;
-    //     }
-    // }
     const loginWithCredential = async (event)=>{
         try {
             event.preventDefault();
@@ -69,9 +54,7 @@ function LoginController() {
         window.location.href = url;
     }
     return(
-        <Login GuestLoginAction={guestLogin} navigate={navigate} stateUpdate={stateUpdate} user={user} loginWithCredential={loginWithCredential}>
-            <button onClick={()=>googleSSOLogin()}>Login With Google</button>
-        </Login>
+        <Login GuestLoginAction={guestLogin} navigate={navigate} stateUpdate={stateUpdate} user={user} loginWithCredential={loginWithCredential} googleSSOLogin={googleSSOLogin}/>
     )
 }
 
