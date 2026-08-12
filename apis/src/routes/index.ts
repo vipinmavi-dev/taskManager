@@ -5,6 +5,5 @@ function RoutesList(app:any) {
     app.use("/", task);
     app.use("/auth", auth);
 }
-
   
 export default RoutesList;
